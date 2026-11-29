@@ -43,10 +43,37 @@ ALTER COLUMN duration TYPE INTEGER USING NULLIF(duration, '')::INTEGER;
 SELECT
 	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 
-        	 ELSE 0 END)
+        	 ELSE 0 END) AS money_made
 FROM customer_orders co
-LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id
+LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id;
 -- 2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra
+WITH numbered_orders AS (
+    SELECT 
+        pizza_id,
+        extras,
+        ROW_NUMBER() OVER (ORDER BY order_id) AS record_id
+    FROM customer_orders
+),extras_cte AS (
+     SELECT 
+        record_id,
+        TRIM(UNNEST(STRING_TO_ARRAY(extras, ',')))::INTEGER AS topping_id
+     FROM numbered_orders
+),two_cte AS (
+	 SELECT
+		 co.record_id,
+  		 pizza_id,
+		 COUNT(ec.topping_id) AS extras_count
+  	 FROM numbered_orders co LEFT JOIN extras_cte ec ON co.record_id=ec.record_id
+  	 GROUP BY co.record_id, co.pizza_id
+)
+
+
+SELECT
+	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 + extras_count
+        	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 + extras_count
+        	 ELSE 0 END) AS money_made
+FROM two_cte tc
+LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id;
 -- 3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.
 -- 4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries? 
 -- customer_id
