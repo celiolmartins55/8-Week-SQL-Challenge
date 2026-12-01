@@ -1,10 +1,10 @@
-# 💵Case Study #2 - D. Pricing and Ratings
+# 💵 Case Study #2 - D. Pricing and Ratings
 
 ### Following the `Data Cleaning` phase, the case study advances to the fourth analytical area: Pricing and Ratings.md.
 
 ---
 
-**1.If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?**
+**1. If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?**
     
     SELECT
     	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
@@ -20,9 +20,7 @@
 | 138        |
 
 ---
-**Query #5**
-
-    -- 2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra
+**2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra**
     WITH numbered_orders AS (
         SELECT
       		order_id,	
