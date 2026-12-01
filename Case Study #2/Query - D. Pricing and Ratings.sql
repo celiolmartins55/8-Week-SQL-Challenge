@@ -43,7 +43,7 @@ ALTER COLUMN duration TYPE INTEGER USING NULLIF(duration, '')::INTEGER;
 
 -- 1.If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?
 SELECT
-	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
+	'$' ||SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 
         	 ELSE 0 END) AS money_made
 FROM customer_orders co
@@ -75,7 +75,7 @@ WITH numbered_orders AS (
 
 
 SELECT
-	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 + extras_count
+	'$'|| SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 + extras_count
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 + extras_count
         	 ELSE 0 END) AS money_made
 FROM two_cte tc
@@ -133,7 +133,7 @@ LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
 GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed;
 -- 5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?
 SELECT
-	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
+	'$'||SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
         	 ELSE 0 END) AS money_made_with_delivery_fee
 FROM customer_orders co
