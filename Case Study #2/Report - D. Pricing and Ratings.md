@@ -4,7 +4,7 @@
 
 ---
 
-**1.If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?**
+**1. If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?**
 
     SELECT
     	'$'||ROUND(SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
@@ -97,17 +97,18 @@
 
 ---
 **4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries?** 
-    - customer_id
-    -- order_id
-    -- runner_id
-    -- rating
-    -- order_time
-    -- pickup_time
-    -- Time between order and pickup
-    -- Delivery duration
-    -- Average speed
-    -- Total number of pizzas
-    
+- customer_id
+- order_id
+- runner_id
+- rating
+- order_time
+- pickup_time
+- Time between order and pickup
+- Delivery duration
+- Average speed
+- Total number of pizzas
+
+```
     SELECT
     	co.customer_id,
         co.order_id,
@@ -123,6 +124,7 @@
     LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
     LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
     GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed;
+```
 
 | customer_id | order_id | runner_id | rating | order_time          | pickup_time         | long_order | delivery_duration | avg_speed  | total_pizzas |
 | ----------- | -------- | --------- | ------ | ------------------- | ------------------- | ---------- | ----------------- | ---------- | ------------ |
