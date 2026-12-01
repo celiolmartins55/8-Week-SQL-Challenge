@@ -77,6 +77,28 @@ SELECT
 FROM two_cte tc
 LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id;
 -- 3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.
+CREATE TABLE runner_ratings (
+  "order_id" INTEGER,
+  "rating" CHAR(1)
+);
+
+INSERT INTO runner_ratings
+ ("order_id","rating")
+VALUES
+  ('1', '2'),
+  ('2','3'),
+  ('3', '3'),
+  ('4', '2'),
+  ('5', '3'),
+  ('6', ''),
+  ('7', '4'),
+  ('8', '5'),
+  ('9', ''),
+  ('10', '5');
+
+
+SELECT *
+FROM runner_ratings;
 -- 4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries? 
 -- customer_id
 -- order_id
@@ -88,4 +110,19 @@ LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id;
 -- Delivery duration
 -- Average speed
 -- Total number of pizzas
+SELECT
+	co.customer_id,
+    co.order_id,
+    ru.runner_id,
+    rr.rating,
+    co.order_time,
+    COALESCE(ru.pickup_time::VARCHAR,''),
+    COALESCE(ROUND(EXTRACT(EPOCH FROM (ru.pickup_time-co.order_time)/60)::NUMERIC,0) || ' minutes','')  AS long_order,
+    COALESCE(ru.duration::VARCHAR||' minutes','') AS Delivery_duration,
+    COALESCE(ROUND((ru.distance/ (ru.duration::numeric/60)),2)::VARCHAR||' km/h','') AS avg_speed,
+    COUNT(co.order_id) AS totaL_pizzas
+FROM customer_orders co 
+LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
+LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
+GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed
 -- 5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?
