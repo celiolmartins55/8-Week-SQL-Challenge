@@ -1,6 +1,7 @@
 --A. Pizza Metrics
 
--- Data Cleaning:
+-- Data Cleaning
+-- Removing NULL records within the customer_orders table
 UPDATE customer_orders
 SET exclusions = CASE
     WHEN exclusions LIKE 'null' THEN ''
