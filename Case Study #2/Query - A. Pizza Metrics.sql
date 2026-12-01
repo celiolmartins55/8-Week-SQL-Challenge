@@ -12,6 +12,7 @@ SET exclusions = CASE
     ELSE extras
 	END;
 
+-- Removing NULL records within the runner_orders table
 UPDATE runner_orders
 SET pickup_time = CASE
     WHEN pickup_time = 'null' THEN ''
