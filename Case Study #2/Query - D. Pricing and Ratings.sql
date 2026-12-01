@@ -47,10 +47,13 @@ SELECT
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 
         	 ELSE 0 END) AS money_made
 FROM customer_orders co
-LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id;
+LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id 
+LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
+WHERE ru.cancellation LIKE '';
 -- 2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra
 WITH numbered_orders AS (
-    SELECT 
+    SELECT
+  		order_id,	
         pizza_id,
         extras,
         ROW_NUMBER() OVER (ORDER BY order_id) AS record_id
@@ -62,11 +65,12 @@ WITH numbered_orders AS (
      FROM numbered_orders
 ),two_cte AS (
 	 SELECT
+  		 order_id,
 		 co.record_id,
   		 pizza_id,
 		 COUNT(ec.topping_id) AS extras_count
   	 FROM numbered_orders co LEFT JOIN extras_cte ec ON co.record_id=ec.record_id
-  	 GROUP BY co.record_id, co.pizza_id
+  	 GROUP BY co.order_id,co.record_id, co.pizza_id
 )
 
 
@@ -75,7 +79,9 @@ SELECT
         	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 + extras_count
         	 ELSE 0 END) AS money_made
 FROM two_cte tc
-LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id;
+LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id
+LEFT JOIN runner_orders ru ON tc.order_id=ru.order_id
+WHERE ru.cancellation LIKE '';;
 -- 3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.
 CREATE TABLE runner_ratings (
   "order_id" INTEGER,
