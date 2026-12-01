@@ -1,6 +1,6 @@
 # 💵 Case Study #2 - D. Pricing and Ratings
 
-### Following the `Data Cleaning` phase, the case study advances to the fourth analytical area: Pricing and Ratings.md.
+### Following the `Data Cleaning` phase, the case study advances to the fourth analytical area: Pricing and Ratings.
 
 ---
 
@@ -138,9 +138,8 @@
 | 104         | 10       | 1         | 5      | 2020-01-11 18:34:49 | 2020-01-11 18:50:20 | 16 minutes | 10 minutes        | 60.00 km/h | 2            |
 
 ---
-**Query #10**
+**5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?**
 
-    -- 5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?
     SELECT
     	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
             	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
