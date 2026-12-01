@@ -7,7 +7,7 @@
 **1. If a Meat Lovers pizza costs $12 and Vegetarian costs $10 and there were no charges for changes - how much money has Pizza Runner made so far if there are no delivery fees?**
     
     SELECT
-    	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
+    	'$' ||SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 
             	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 
             	 ELSE 0 END) AS money_made
     FROM customer_orders co
@@ -17,7 +17,7 @@
 
 | money_made |
 | ---------- |
-| 138        |
+| $138       |
 
 ---
 **2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra**
@@ -46,7 +46,7 @@
     
     
     SELECT
-    	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 + extras_count
+    	'$' ||SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 + extras_count
             	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 + extras_count
             	 ELSE 0 END) AS money_made
     FROM two_cte tc
@@ -56,7 +56,7 @@
 
 | money_made |
 | ---------- |
-| 142        |
+| $142       |
 
 ---
 **3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.**
@@ -141,7 +141,7 @@
 **5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?**
 
     SELECT
-    	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
+    	'$' ||SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
             	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
             	 ELSE 0 END) AS money_made_with_delivery_fee
     FROM customer_orders co
@@ -151,7 +151,7 @@
 
 | money_made_with_delivery_fee |
 | ---------------------------- |
-| 73.38                        |
+| $73.38                       |
 
 
 
