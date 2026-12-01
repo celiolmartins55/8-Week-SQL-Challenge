@@ -81,7 +81,7 @@ SELECT
 FROM two_cte tc
 LEFT JOIN pizza_names pn ON tc.pizza_id=pn.pizza_id
 LEFT JOIN runner_orders ru ON tc.order_id=ru.order_id
-WHERE ru.cancellation LIKE '';;
+WHERE ru.cancellation LIKE '';
 -- 3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.
 CREATE TABLE runner_ratings (
   "order_id" INTEGER,
@@ -130,5 +130,13 @@ SELECT
 FROM customer_orders co 
 LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
 LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
-GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed
+GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed;
 -- 5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?
+SELECT
+	SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
+        	 WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
+        	 ELSE 0 END) AS money_made_with_delivery_fee
+FROM customer_orders co
+LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id 
+LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
+WHERE ru.cancellation LIKE '';
