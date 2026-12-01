@@ -122,7 +122,7 @@ SELECT
     ru.runner_id,
     rr.rating,
     co.order_time,
-    COALESCE(ru.pickup_time::VARCHAR,''),
+    COALESCE(ru.pickup_time::VARCHAR,'') AS pickup_time,
     COALESCE(ROUND(EXTRACT(EPOCH FROM (ru.pickup_time-co.order_time)/60)::NUMERIC,0) || ' minutes','')  AS long_order,
     COALESCE(ru.duration::VARCHAR||' minutes','') AS Delivery_duration,
     COALESCE(ROUND((ru.distance/ (ru.duration::numeric/60)),2)::VARCHAR||' km/h','') AS avg_speed,
