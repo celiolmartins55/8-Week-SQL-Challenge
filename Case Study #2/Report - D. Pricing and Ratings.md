@@ -21,6 +21,7 @@
 
 ---
 **2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra**
+    
     WITH numbered_orders AS (
         SELECT
       		order_id,	
@@ -58,19 +59,12 @@
 | 142        |
 
 ---
-**Query #6**
-
-    -- 3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.
+**3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.**
+    
     CREATE TABLE runner_ratings (
       "order_id" INTEGER,
       "rating" CHAR(1)
     );
-
-There are no results to be displayed.
-
----
-**Query #7**
-
     INSERT INTO runner_ratings
      ("order_id","rating")
     VALUES
@@ -84,11 +78,6 @@ There are no results to be displayed.
       ('8', '5'),
       ('9', ''),
       ('10', '5');
-
-There are no results to be displayed.
-
----
-**Query #8**
 
     SELECT *
     FROM runner_ratings;
@@ -107,9 +96,7 @@ There are no results to be displayed.
 | 10       | 5      |
 
 ---
-**Query #9**
-
-    -- 4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries? 
+**4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries?**
     -- customer_id
     -- order_id
     -- runner_id
@@ -120,13 +107,14 @@ There are no results to be displayed.
     -- Delivery duration
     -- Average speed
     -- Total number of pizzas
+    
     SELECT
-    	co.customer_id,
+        co.customer_id,
         co.order_id,
         ru.runner_id,
         rr.rating,
         co.order_time,
-        COALESCE(ru.pickup_time::VARCHAR,''),
+        COALESCE(ru.pickup_time::VARCHAR,'') AS pickup_time,
         COALESCE(ROUND(EXTRACT(EPOCH FROM (ru.pickup_time-co.order_time)/60)::NUMERIC,0) || ' minutes','')  AS long_order,
         COALESCE(ru.duration::VARCHAR||' minutes','') AS Delivery_duration,
         COALESCE(ROUND((ru.distance/ (ru.duration::numeric/60)),2)::VARCHAR||' km/h','') AS avg_speed,
@@ -136,7 +124,7 @@ There are no results to be displayed.
     LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
     GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed;
 
-| customer_id | order_id | runner_id | rating | order_time          | coalesce            | long_order | delivery_duration | avg_speed  | total_pizzas |
+| customer_id | order_id | runner_id | rating | order_time          | pickup_time         | long_order | delivery_duration | avg_speed  | total_pizzas |
 | ----------- | -------- | --------- | ------ | ------------------- | ------------------- | ---------- | ----------------- | ---------- | ------------ |
 | 101         | 1        | 1         | 2      | 2020-01-01 18:05:02 | 2020-01-01 18:15:34 | 11 minutes | 32 minutes        | 37.50 km/h | 1            |
 | 101         | 2        | 1         | 3      | 2020-01-01 19:00:52 | 2020-01-01 19:10:54 | 10 minutes | 27 minutes        | 44.44 km/h | 1            |
