@@ -132,11 +132,19 @@ LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
 LEFT JOIN runner_ratings rr ON co.order_id=rr.order_id
 GROUP BY co.order_id, co.customer_id, ru.runner_id, rr.rating, co.order_time, ru.pickup_time, ru.duration, avg_speed;
 -- 5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?
+WITH cte_five AS (
+  SELECT
+      co.order_id,
+      SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12
+               WHEN pn.pizza_name = 'Vegetarian' THEN 10
+               eLSE 0 END) AS money_order
+  FROM customer_orders co
+  LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id
+  GROUP BY co.order_id
+)
+
 SELECT
-	'$'||ROUND(SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
-        	 			WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
-        	 			ELSE 0 END),2) AS money_made_with_delivery_fee
-FROM customer_orders co
-LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id 
-LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
+	'$'||ROUND(SUM(cf.money_order-0.3*distance),2) AS money_made_with_delivery_fee
+FROM cte_five cf
+LEFT JOIN runner_orders ru ON cf.order_id=ru.order_id
 WHERE ru.cancellation LIKE '';
