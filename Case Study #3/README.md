@@ -1,13 +1,13 @@
-# Case Study #1 - Danny's Dinner
+# Case Study #3 - Foodie-Fi
 
 <p align="center">
-    <img width="689" height="697" alt="image" src="https://github.com/user-attachments/assets/c8161c0e-4997-478b-9cb2-859d95c93890" />
+    <img width="300" alt="image" src="https://github.com/user-attachments/assets/c8161c0e-4997-478b-9cb2-859d95c93890" />
 </p>
 
 
 
 ---
-💭 **Summary**: .
+💭 **Summary**: 
 
 ---
 📂 **Directory Structure**:
@@ -16,7 +16,7 @@
 - ⚙`Schema.sql`: The database schema configuration, required to create and populate the tables prior to querying.
 
 ---
-👓 **Database Overview**: The schema comprises two tables: *****. The relationships between these entities are structured as follows:
+👓 **Database Overview**: The schema comprises two tables: ``plans'' and ``subscriptions''. The relationships between these entities are structured as follows:
 
 
 
