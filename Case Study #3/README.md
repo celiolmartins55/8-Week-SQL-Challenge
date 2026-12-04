@@ -16,7 +16,7 @@
 - ⚙`Schema.sql`: The database schema configuration, required to create and populate the tables prior to querying.
 
 ---
-👓 **Database Overview**: The schema comprises two tables: ``plans'' and ``subscriptions''. The relationships between these entities are structured as follows:
+👓 **Database Overview**: The schema comprises two tables: `plans` and `subscriptions`. The relationships between these entities are structured as follows:
 
 
 
