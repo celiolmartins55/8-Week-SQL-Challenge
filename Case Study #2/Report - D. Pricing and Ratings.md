@@ -19,6 +19,8 @@
 | ---------- |
 | $138.00    |
 
+After filtering out cancellations, Pizza Runner recorded a total money of $138.00.
+
 ---
 **2. What if there was an additional $1 charge for any pizza extras? - Add cheese is $1 extra**
 
@@ -58,6 +60,8 @@
 | ---------- |
 | $142.00    |
 
+After the additional charge for each extra, the amount increased by $4.
+
 ---
 **3. The Pizza Runner team now wants to add an additional ratings system that allows customers to rate their runner, how would you design an additional table for this new dataset - generate a schema for this new table and insert your own data for ratings for each successful customer order between 1 to 5.**
     
@@ -94,6 +98,8 @@
 | 8        | 5      |
 | 9        |        |
 | 10       | 5      |
+
+I founded my rantings in delivery time.
 
 ---
 **4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries?** 
@@ -154,4 +160,5 @@
 | money_made_with_delivery_fee |
 | ---------------------------- |
 | $73.38                       |
+
 
