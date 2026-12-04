@@ -1,6 +1,7 @@
 # A. Customer Journey 
 ### Based off the 8 sample customers provided in the sample from the subscriptions table, write a brief description about each customer’s onboarding journey. Try to keep it as short as possible - you may also want to run some sort of join to make your explanations a bit easier!
 
+**- Sample from the subscriptions table:**
 | customer_id | plan_id | start_date |
 | --- | --- | --- |
 | 1 | 0 | 2020-08-01 |
@@ -24,3 +25,11 @@
 | 19 | 2 | 2020-06-29 |
 | 19 | 3 | 2020-08-29 |
 
+**- Auxiliary table:**
+| plan_id | plan_name | price |
+| --- | --- | --- |
+| 0 | trial | 0 |
+| 1 | basic monthly | 9.90 |
+| 2 | pro monthly | 19.90 |
+| 3 | pro annual | 199 |
+| 4 | churn | null |
