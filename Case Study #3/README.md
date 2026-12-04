@@ -1,1 +1,27 @@
+# Case Study #1 - Danny's Dinner
+
+<p align="center">
+    <img width="689" height="697" alt="image" src="https://github.com/user-attachments/assets/c8161c0e-4997-478b-9cb2-859d95c93890" />
+</p>
+
+
+
+---
+💭 **Summary**: .
+
+---
+📂 **Directory Structure**:
+- 📃`Report.md`: A document containing the questions along with the SQL queries, the resulting output tables and insights.
+- 🛠`Query.sql`: The raw SQL script, ready for copy and execution in any SQL environment.
+- ⚙`Schema.sql`: The database schema configuration, required to create and populate the tables prior to querying.
+
+---
+👓 **Database Overview**: The schema comprises two tables: *****. The relationships between these entities are structured as follows:
+
+
+
+
+---
+
+🔗 Challenge accessible at: https://8weeksqlchallenge.com/case-study-3/
 
