@@ -99,7 +99,7 @@ After the additional charge for each extra, the amount increased by $4.
 | 9        |        |
 | 10       | 5      |
 
-I founded my rantings in delivery time.
+I based the ratings on the delivery times.
 
 ---
 **4. Using your newly generated table - can you join all of the information together to form a table which has the following information for successful deliveries?** 
@@ -146,19 +146,33 @@ I founded my rantings in delivery time.
 | 104         | 10       | 1         | 5      | 2020-01-11 18:34:49 | 2020-01-11 18:50:20 | 16 minutes | 10 minutes        | 60.00 km/h | 2            |
 
 ---
+
 **5. If a Meat Lovers pizza was $12 and Vegetarian $10 fixed prices with no cost for extras and each runner is paid $0.30 per kilometre traveled - how much money does Pizza Runner have left over after these deliveries?**
 
+    WITH cte_five AS (
+      SELECT
+          co.order_id,
+          SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12
+                   WHEN pn.pizza_name = 'Vegetarian' THEN 10
+                   eLSE 0 END) AS money_order
+      FROM customer_orders co
+      LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id
+      GROUP BY co.order_id
+    )
+    
     SELECT
-    	'$'||ROUND(SUM(CASE WHEN pn.pizza_name = 'Meatlovers' THEN 12 - 0.3*distance
-            	 			WHEN pn.pizza_name = 'Vegetarian' THEN 10 - 0.3*distance
-            	 			ELSE 0 END),2) AS money_made_with_delivery_fee
-    FROM customer_orders co
-    LEFT JOIN pizza_names pn ON co.pizza_id=pn.pizza_id 
-    LEFT JOIN runner_orders ru ON co.order_id=ru.order_id
+    	'$'||ROUND(SUM(cf.money_order-0.3*distance),2) AS money_made_with_delivery_fee
+    FROM cte_five cf
+    LEFT JOIN runner_orders ru ON cf.order_id=ru.order_id
     WHERE ru.cancellation LIKE '';
 
 | money_made_with_delivery_fee |
 | ---------------------------- |
-| $73.38                       |
+| $94.44                       |
+
+The total amount decreased by $43.56 due to the delivery fee.
+
+
+
 
 
