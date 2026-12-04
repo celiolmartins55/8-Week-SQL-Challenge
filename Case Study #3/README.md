@@ -18,7 +18,7 @@
 ---
 👓 **Database Overview**: The schema comprises two tables: `plans` and `subscriptions`. The relationships between these entities are structured as follows:
 
-
+<img width="1038" height="279" alt="image" src="https://github.com/user-attachments/assets/2d93625b-e092-4440-8193-36c5941f234b" />
 
 
 ---
