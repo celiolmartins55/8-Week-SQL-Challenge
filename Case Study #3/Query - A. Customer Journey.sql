@@ -1,4 +1,5 @@
 -- A. Customer Journey
+-- Create a join to facilitate the analysis
 SELECT 
 	sub.*,
     pl.plan_name,
