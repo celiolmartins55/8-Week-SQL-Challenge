@@ -1,3 +1,4 @@
+-- A. Customer Journey
 SELECT 
 	sub.*,
     pl.plan_name,
