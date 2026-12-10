@@ -33,3 +33,9 @@
 | 2 | pro monthly | 19.90 |
 | 3 | pro annual | 199 |
 | 4 | churn | null |
+
+---
+
+- Customer 1: Tested the one-week trial plan, and after the test period, began the basic monthly plan;
+- Customer 2: Tested the one-week trial plan as well, but after the test period, began the pro annual plan;
+- Customer 3: - Customer 3: Started directly with the annual pro subscription;
