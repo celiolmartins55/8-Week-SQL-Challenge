@@ -179,7 +179,7 @@ FROM days_to_upgrade
 GROUP BY time_period
 ORDER BY time_period;
 
--- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020
+-- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020?
 WITH customer_journey2 AS (
     SELECT 
         customer_id,
