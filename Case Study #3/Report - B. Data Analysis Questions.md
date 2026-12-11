@@ -1,4 +1,4 @@
-# B. Data Analysis Questions
+# 📊 Case Study #3 - B. Data Analysis Questions
 **1. How many customers has Foodie-Fi ever had?**
 
     SELECT
