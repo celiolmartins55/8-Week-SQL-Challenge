@@ -1,6 +1,7 @@
 # 🧑🏽 Case Study #3 - A. Customer Journey 
 ### Based off the 8 sample customers provided in the sample from the subscriptions table, write a brief description about each customer’s onboarding journey. Try to keep it as short as possible - you may also want to run some sort of join to make your explanations a bit easier!
 
+---
     SELECT 
         sub.*,
         pl.plan_name,
@@ -33,8 +34,12 @@
 | 19          | 2       | 2020-06-29 | pro monthly   | 19.90  |
 | 19          | 3       | 2020-08-29 | pro annual    | 199.00 |
 
----
-
-- Customer 1: Tested the one-week trial plan, and after the test period, began the basic monthly plan;
-- Customer 2: Tested the one-week trial plan as well, but after the test period, began the pro annual plan;
-- Customer 3: Started directly with the annual pro subscription;
+- The first insight is that all customers started with the one-week free trial;
+- Customer 1: Converted to the basic monthly subscription post-trial;
+- Customer 2: Converted to the annual pro tier post-trial;
+- Customer 11: Churned immediately after completing the free trial;
+- Customer 13: Transitioned to the basic monthly subscription after the trial, and subsequently upgraded to the pro monthly plan;
+- Customer 15: Churned after just one month on the pro plan;
+- Customer 16: After four and a half months on the basic monthly subscription, upgraded to the annual pro plan;
+- Customer 18: Converted to the pro monthly subscription post-trial;
+- Customer 19: Maintained the pro monthly subscription for two months before upgrading to the annual pro.
