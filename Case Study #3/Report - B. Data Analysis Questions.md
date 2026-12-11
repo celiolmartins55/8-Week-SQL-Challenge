@@ -10,9 +10,8 @@
 | 1000               |
 
 ---
-**Query #2**
+**2. What is the monthly distribution of trial plan start_date values for our dataset**
 
-    -- 2. What is the monthly distribution of trial plan start_date values for our dataset
     SELECT
         TO_CHAR(start_date, 'YYYY-MM') AS year_month,
         COUNT(customer_id) AS trial_subscriptions
@@ -37,9 +36,8 @@
 | 2020-12    | 84                  |
 
 ---
-**Query #3**
+**3. What plan start_date values occur after the year 2020 for our dataset? Show the breakdown by count of events for each plan_name**
 
-    -- 3. What plan start_date values occur after the year 2020 for our dataset? Show the breakdown by count of events for each plan_name
     SELECT
         p.plan_name,
         COUNT(s.customer_id) AS events_after2020
@@ -58,9 +56,8 @@
 | basic monthly | 8                |
 
 ---
-**Query #4**
+**4. What is the customer count and percentage of customers who have churned rounded to 1 decimal place?**
 
-    -- 4. What is the customer count and percentage of customers who have churned rounded to 1 decimal place?
     SELECT 
         COUNT(DISTINCT CASE WHEN plan_id = 4 THEN customer_id END) AS churn_count,
         ROUND(
@@ -75,9 +72,8 @@
 | 307         | 30.7%      |
 
 ---
-**Query #5**
+**5. How many customers have churned straight after their initial free trial - what percentage is this rounded to the nearest whole number?**
 
-    -- 5. How many customers have churned straight after their initial free trial - what percentage is this rounded to the nearest whole number?
     WITH customer_journey AS (
         SELECT 
             customer_id,
@@ -100,9 +96,8 @@
 | 92                | 9%         |
 
 ---
-**Query #6**
+**6. What is the number and percentage of customer plans after their initial free trial?**
 
-    -- 6. What is the number and percentage of customer plans after their initial free trial?
     WITH customer_journey AS (
         SELECT 
             customer_id,
@@ -134,9 +129,8 @@
 | churn         | 92          | 9.2%       |
 
 ---
-**Query #7**
+**7. What is the customer count and percentage breakdown of all 5 plan_name values at 2020-12-31?**
 
-    -- 7. What is the customer count and percentage breakdown of all 5 plan_name values at 2020-12-31?
     WITH customer_history AS (
         SELECT 
             customer_id,
@@ -175,9 +169,8 @@
 | churn         | 236            | 23.6%      |
 
 ---
-**Query #8**
+**8. How many customers have upgraded to an annual plan in 2020?**
 
-    -- 8. How many customers have upgraded to an annual plan in 2020?
     WITH customer_journey2 AS (
         SELECT 
             customer_id,
@@ -202,9 +195,8 @@
 | 158                | 15.8%      |
 
 ---
-**Query #9**
+**9. How many days on average does it take for a customer to an annual plan from the day they join Foodie-Fi?**
 
-    -- 9. How many days on average does it take for a customer to an annual plan from the day they join Foodie-Fi?
     WITH trial_plan AS (
         SELECT 
             customer_id,
@@ -231,9 +223,8 @@
 | 105                |
 
 ---
-**Query #10**
+**10. Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)**
 
-    -- 10. Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)
     WITH trial_plan AS (
         SELECT customer_id, start_date AS trial_date
         FROM subscriptions
@@ -280,9 +271,8 @@
 | 331-360 days     | 1              |
 
 ---
-**Query #11**
+**11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020?**
 
-    -- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020
     WITH customer_journey2 AS (
         SELECT 
             customer_id,
