@@ -149,6 +149,36 @@ JOIN annual_plan a
     ON t.customer_id = a.customer_id;
     
 -- 10. Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)
+WITH trial_plan AS (
+    SELECT customer_id, start_date AS trial_date
+    FROM subscriptions
+    WHERE plan_id = 0
+),
+annual_plan AS (
+    SELECT customer_id, start_date AS annual_date
+    FROM subscriptions
+    WHERE plan_id = 3
+),
+days_to_upgrade AS (
+    SELECT 
+        t.customer_id,
+        (a.annual_date - t.trial_date) AS days_diff,
+        GREATEST(1, CEIL((a.annual_date - t.trial_date) / 30.0)) AS time_period
+    FROM trial_plan t
+    JOIN annual_plan a 
+        ON t.customer_id = a.customer_id
+)
+
+SELECT 
+    CASE 
+        WHEN time_period = 1 THEN '0-30 days'
+        ELSE ((time_period - 1) * 30 + 1) || '-' || (time_period * 30) || ' days'
+    END AS breakdown_period,
+    COUNT(customer_id) AS customer_count
+FROM days_to_upgrade
+GROUP BY time_period
+ORDER BY time_period;
+
 -- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020
 WITH customer_journey2 AS (
     SELECT 
