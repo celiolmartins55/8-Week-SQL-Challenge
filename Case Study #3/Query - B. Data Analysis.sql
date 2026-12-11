@@ -23,6 +23,7 @@ JOIN plans p
 WHERE s.start_date >= '2021-01-01'
 GROUP BY p.plan_name
 ORDER BY events_after2020 DESC;
+
 -- 4. What is the customer count and percentage of customers who have churned rounded to 1 decimal place?
 SELECT 
     COUNT(DISTINCT CASE WHEN plan_id = 4 THEN customer_id END) AS churn_count,
@@ -30,11 +31,11 @@ SELECT
         100.0 * COUNT(DISTINCT CASE WHEN plan_id = 4 THEN customer_id END) / 
         COUNT(DISTINCT customer_id), 
         1
-    ) || '%' AS churn_percentage
+    ) || '%' AS percentage
 FROM subscriptions;
 
 -- 5. How many customers have churned straight after their initial free trial - what percentage is this rounded to the nearest whole number?
-WITH five_cte AS (
+WITH customer_journey AS (
     SELECT 
         customer_id,
         plan_id,
@@ -48,12 +49,83 @@ SELECT
         100.0 * COUNT(CASE WHEN plan_id = 0 AND next_plan = 4 THEN 1 END) / 
         COUNT(DISTINCT customer_id), 
         0
-    ) ||'%' AS churn_percentage
-FROM five_cte;
+    ) ||'%' AS percentage
+FROM customer_journey;
 
 -- 6. What is the number and percentage of customer plans after their initial free trial?
+WITH customer_journey AS (
+    SELECT 
+        customer_id,
+        plan_id,
+        LEAD(plan_id) OVER (PARTITION BY customer_id ORDER BY start_date) AS next_plan
+    FROM subscriptions
+)
+
+SELECT 
+    p.plan_name,
+    COUNT(c.customer_id) AS conversions,
+    ROUND(
+        100.0 * COUNT(c.customer_id) / (SELECT COUNT(DISTINCT customer_id) FROM subscriptions), 
+        1
+    )||'%' AS percentage
+FROM customer_journey c
+JOIN plans p 
+    ON c.next_plan = p.plan_id
+WHERE c.plan_id = 0 
+  AND c.next_plan IS NOT NULL
+GROUP BY p.plan_name, c.next_plan
+ORDER BY c.next_plan;
+
 -- 7. What is the customer count and percentage breakdown of all 5 plan_name values at 2020-12-31?
--- How many customers have upgraded to an annual plan in 2020?
--- How many days on average does it take for a customer to an annual plan from the day they join Foodie-Fi?
--- Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)
--- How many customers downgraded from a pro monthly to a basic monthly plan in 2020
+WITH customer_history AS (
+    SELECT 
+        customer_id,
+        plan_id,
+        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY start_date DESC) AS rn
+    FROM subscriptions
+    WHERE start_date <= '2020-12-31'
+),
+print AS (
+    SELECT 
+        customer_id,
+        plan_id
+    FROM customer_history
+    WHERE rn = 1
+)
+
+SELECT 
+    p.plan_name,
+    COUNT(s.customer_id) AS customer_count,
+    ROUND(
+        100.0 * COUNT(s.customer_id) / (SELECT COUNT(DISTINCT customer_id) FROM subscriptions), 
+        1
+    )||'%' AS percentage
+FROM print s
+JOIN plans p 
+    ON s.plan_id = p.plan_id
+GROUP BY p.plan_id, p.plan_name
+ORDER BY p.plan_id;
+
+-- 8. How many customers have upgraded to an annual plan in 2020?
+WITH customer_journey2 AS (
+    SELECT 
+        customer_id,
+        plan_id,
+        LEAD(plan_id) OVER (PARTITION BY customer_id ORDER BY start_date) AS next_plan,
+  		start_date
+    FROM subscriptions
+  	WHERE start_date <= '2020-12-31'
+)
+
+SELECT 
+    COUNT(CASE WHEN plan_id IN ('1','2') AND next_plan = 3 THEN 1 END) AS upgraded_to_annual,
+    ROUND(
+        100.0 * COUNT(CASE WHEN plan_id IN ('1','2') AND next_plan = 3 THEN 1 END) / 
+        COUNT(DISTINCT customer_id), 
+        1
+    ) ||'%' AS percentage
+FROM customer_journey2;
+
+-- 9. How many days on average does it take for a customer to an annual plan from the day they join Foodie-Fi?
+-- 10. Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)
+-- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020
