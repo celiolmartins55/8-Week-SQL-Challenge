@@ -127,5 +127,39 @@ SELECT
 FROM customer_journey2;
 
 -- 9. How many days on average does it take for a customer to an annual plan from the day they join Foodie-Fi?
+WITH trial_plan AS (
+    SELECT 
+        customer_id,
+        start_date AS trial_date
+    FROM subscriptions
+    WHERE plan_id = 0
+),
+annual_plan AS (
+    SELECT 
+        customer_id,
+        start_date AS annual_date
+    FROM subscriptions
+    WHERE plan_id = 3
+)
+
+SELECT
+    ROUND(AVG(a.annual_date - t.trial_date), 0) AS avg_days_to_annual
+FROM trial_plan t
+JOIN annual_plan a 
+    ON t.customer_id = a.customer_id;
+    
 -- 10. Can you further breakdown this average value into 30 day periods (i.e. 0-30 days, 31-60 days etc)
 -- 11. How many customers downgraded from a pro monthly to a basic monthly plan in 2020
+WITH customer_journey2 AS (
+    SELECT 
+        customer_id,
+        plan_id,
+        LEAD(plan_id) OVER (PARTITION BY customer_id ORDER BY start_date) AS next_plan,
+  		start_date
+    FROM subscriptions
+  	WHERE start_date <= '2020-12-31'
+)
+
+SELECT 
+    COUNT(CASE WHEN plan_id = 2 AND next_plan = 3 THEN 1 END) AS downgraded_to_basic
+FROM customer_journey2;
