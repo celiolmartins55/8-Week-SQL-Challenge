@@ -191,5 +191,5 @@ WITH customer_journey2 AS (
 )
 
 SELECT 
-    COUNT(CASE WHEN plan_id = 2 AND next_plan = 3 THEN 1 END) AS downgraded_to_basic
+    COUNT(CASE WHEN plan_id = 2 AND next_plan = 1 THEN 1 END) AS downgraded_to_basic
 FROM customer_journey2;
