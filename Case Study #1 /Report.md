@@ -6,6 +6,8 @@
 
 ### This challenge features ten case study questions alongside two bonus questions. Outlined below are the questions, the corresponding SQL queries, and the resulting output tables.
 
+---
+
 # Case Study Questions
 
 **1. What is the total amount each customer spent at the restaurant?**
