@@ -9,8 +9,8 @@
 - [Pizza Metrics](https://github.com/celiolmartins55/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232/Report%20-%20A.%20Pizza%20Metrics.md)
 - [Runner and Customer Experience](https://github.com/celiolmartins55/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232/Report%20-%20B.%20Runner%20and%20Customer%20Experience.md)
 - [Ingredient Optimisation](https://github.com/celiolmartins55/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232/Report%20-%20C.%20Ingredient%20Optimisation.md)
-- Pricing and Ratings
-- Bonus DML Challenges (DML = Data Manipulation Language)
+- [Pricing and Ratings](https://github.com/celiolmartins55/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232/Report%20-%20D.%20Pricing%20and%20Ratings.md)
+- [Bonus DML Challenges (DML = Data Manipulation Language)](https://github.com/celiolmartins55/8-Week-SQL-Challenge/blob/main/Case%20Study%20%232/Report%20-%20E.%20Bonus%20Questions.md)
 
 ---
 📂 **Directory Structure:**
