@@ -5,6 +5,7 @@
 - Upgrades from basic to monthly or pro plans are reduced by the current paid amount in that month and start immediately;
 - Upgrades from pro monthly to pro annual are paid at the end of the current billing period and also starts at the end of the month period;
 - Once a customer churns they will no longer make payments.
+---
 
 **Create the table**
 
