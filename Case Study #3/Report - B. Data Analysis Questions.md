@@ -1,4 +1,5 @@
 # 📊 Case Study #3 - B. Data Analysis Questions
+### The second phase of the stusy consist in eleven questions
 **1. How many customers has Foodie-Fi ever had?**
 
     SELECT
