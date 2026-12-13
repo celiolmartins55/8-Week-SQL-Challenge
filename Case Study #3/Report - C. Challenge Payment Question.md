@@ -114,6 +114,3 @@
 | 19          | 2       | pro monthly   | 2020-07-29   | 19.90  | 2             |
 | 19          | 3       | pro annual    | 2020-08-29   | 199.00 | 3             |
 
----
-
-[View on DB Fiddle](https://www.db-fiddle.com/f/rHJhRrXy5hbVBNJ6F6b9gJ/16)
