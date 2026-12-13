@@ -1,5 +1,8 @@
 
- CREATE TABLE foodie_fi.payments AS
+**Create the table**
+
+ ```
+  CREATE TABLE foodie_fi.payments AS
     WITH RECURSIVE base_subscriptions AS (
         SELECT 
             s.customer_id,
@@ -67,9 +70,10 @@
     FROM adjusted_payments
     ORDER BY customer_id, payment_date;
 
-There are no results to be displayed.
+```
 
----
+
+
 **Display the example**
 
     SELECT * 
