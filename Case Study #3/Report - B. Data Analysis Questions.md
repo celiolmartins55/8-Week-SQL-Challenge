@@ -293,3 +293,4 @@
 | ------------------- |
 | 0                   |
 
+Zero customers downgraded from the pro monthly to the basic monthly plan. This result indicates that the pro plan offers excellent benefits, providing key information for future marketing campaigns. 
