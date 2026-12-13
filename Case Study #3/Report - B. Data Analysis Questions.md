@@ -1,5 +1,6 @@
 # 📊 Case Study #3 - B. Data Analysis Questions
-### The second phase of the stusy consist in eleven questions
+### The second phase of the study comprises eleven data analysis questions. This report presents the SQL queries, outputs, and key insights.
+---
 **1. How many customers has Foodie-Fi ever had?**
 
     SELECT
