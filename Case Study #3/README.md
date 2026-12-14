@@ -8,6 +8,7 @@
 
 ---
 💭 **Summary**: Danny created Foodie-Fi, a streaming service exclusively featuring food-related content, similar to Netflix, but focused solely on cooking shows. Built with a data-driven mindset, the platform aimed to ensure all future investment decisions and new features were guided by data. This case study focuses on analysing subscription-style digital data to answer key business questions.
+
 ---
 📂 **Directory Structure**:
 - 📃`Report.md`: A document containing the questions along with the SQL queries, the resulting output tables and insights.
