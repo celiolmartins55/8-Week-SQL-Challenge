@@ -63,7 +63,7 @@
 ---
 **5. What is the median, 80th and 95th percentile for this same reallocation days metric for each region?**
     
-  SELECT 
+    SELECT 
         re.region_name,
         ROUND(
             PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY cn.end_date - cn.start_date)::NUMERIC, 
