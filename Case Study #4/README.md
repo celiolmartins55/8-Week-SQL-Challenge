@@ -16,7 +16,7 @@
 
 
 ---
-👓 **Database Overview**: The schema comprises *** tables: . The relationships between these entities are structured as follows:
+👓 **Database Overview**: The schema comprises three tables: `Regions`, `Customer Nodes` and `Customer Transactions` . The relationships between these entities are structured as follows:
 
 
 
