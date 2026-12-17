@@ -1820,3 +1820,62 @@
 
 ---
 
+
+
+**5. What is the percentage of customers who increase their closing balance by more than 5%?**
+
+    WITH monthly_transactions AS (
+        SELECT 
+            customer_id,
+            DATE_TRUNC('month', txn_date)::DATE AS txn_month,
+            SUM(
+                CASE 
+                    WHEN txn_type = 'deposit' THEN txn_amount
+                    ELSE -txn_amount
+                END
+            ) AS net_amount
+        FROM data_bank.customer_transactions
+        GROUP BY customer_id, DATE_TRUNC('month', txn_date)
+    ),
+    closing_balances AS (
+        SELECT 
+            customer_id,
+            txn_month,
+            SUM(net_amount) OVER (
+                PARTITION BY customer_id 
+                ORDER BY txn_month
+            ) AS closing_balance
+        FROM monthly_transactions
+    ),
+    ranked_balances AS (
+        SELECT 
+            customer_id,
+            closing_balance,
+            ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY txn_month ASC) AS rn_first,
+            ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY txn_month DESC) AS rn_last
+        FROM closing_balances
+    ),
+    first_and_last AS (
+        SELECT 
+            customer_id,
+            MAX(CASE WHEN rn_first = 1 THEN closing_balance END) AS first_balance,
+            MAX(CASE WHEN rn_last = 1 THEN closing_balance END) AS last_balance
+        FROM ranked_balances
+        GROUP BY customer_id
+    )
+    
+    SELECT 
+        ROUND(
+            100.0 * COUNT(*) FILTER (
+                WHERE first_balance != 0
+                  AND ((last_balance - first_balance) / ABS(first_balance)) > 0.05
+            ) / COUNT(*),
+            2
+        ) || '%' AS pct_customers_increased_5pct
+    FROM first_and_last;
+
+| pct_customers_increased_5pct |
+| ---------------------------- |
+| 33.20%                       |
+
+33.20% of customers increased their closing balance by at least 5% between their first and last months.
