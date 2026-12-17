@@ -1834,7 +1834,7 @@
                     ELSE -txn_amount
                 END
             ) AS net_amount
-        FROM data_bank.customer_transactions
+        FROM customer_transactions
         GROUP BY customer_id, DATE_TRUNC('month', txn_date)
     ),
     closing_balances AS (
