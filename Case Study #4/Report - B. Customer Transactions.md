@@ -1,4 +1,4 @@
- #💳 B. Customer Transactions
+ # 💳 B. Customer Transactions
  
 **1. What is the unique count and total amount for each transaction type?**
 
