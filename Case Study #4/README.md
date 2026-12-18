@@ -18,6 +18,7 @@
 ---
 👓 **Database Overview**: The schema comprises three tables: `Regions`, `Customer Nodes` and `Customer Transactions` . The relationships between these entities are structured as follows:
 
+<img width="1413" height="354" alt="image" src="https://github.com/user-attachments/assets/d8dea9b4-b853-4ef4-b5f6-683b7faeb5e5" />
 
 
 ---
