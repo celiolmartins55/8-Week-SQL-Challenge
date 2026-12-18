@@ -112,6 +112,3 @@
 | 2020-05    | 188025        |
 | Total      | 1258909       |
 
----
-
-[View on DB Fiddle](https://www.db-fiddle.com/f/2GtQz4wZtuNNu7zXH5HtV4/3)
