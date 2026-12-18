@@ -5,7 +5,7 @@
 </p>
 
 ---
-💭 **Summary**: 
+💭 **Summary**: Data Bank is a digital-only Neo-Bank that combines online banking with a secure, distributed cloud data storage platform, where customer's storage limits are directly linked to their account balances. To support management's goal of expanding the customer base, this case study focuses on calculating key metrics and analysing growth. The objective is to help the business accurately forecast data storage needs and plan for future developments.
 
 
 ---
