@@ -47,8 +47,36 @@ monthly_avg_balance AS (
 )
 
 SELECT 
-    COALESCE(TO_CHAR(txn_month, 'YYYY-MM'),'Total') AS ref_month,
-    ROUND(SUM(GREATEST(avg_balance, 0)), 2) AS data_required_option_2
+    COALESCE(TO_CHAR(txn_month + INTERVAL '1 month', 'YYYY-MM'),'Total') AS month_date,
+    ROUND(SUM(GREATEST(avg_balance, 0)), 2) AS data_required
 FROM monthly_avg_balance
+GROUP BY ROLLUP(txn_month)
+ORDER BY txn_month;
+
+-- Option 3
+WITH running_balances AS (
+    SELECT 
+        customer_id,
+        DATE_TRUNC('month', txn_date)::DATE AS txn_month,
+        SUM(CASE WHEN txn_type = 'deposit' THEN txn_amount ELSE -txn_amount END) OVER (
+            PARTITION BY customer_id 
+            ORDER BY txn_date 
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ) AS running_balance
+    FROM data_bank.customer_transactions
+),
+monthly_max_balance AS (
+    SELECT 
+        customer_id,
+        txn_month,
+        MAX(running_balance) AS max_balance
+    FROM running_balances
+    GROUP BY customer_id, txn_month
+)
+
+SELECT 
+    COALESCE(TO_CHAR(txn_month + INTERVAL '1 month', 'YYYY-MM'),'Total') AS month_date,
+    SUM(GREATEST(max_balance, 0)) AS data_required
+FROM monthly_max_balance
 GROUP BY ROLLUP(txn_month)
 ORDER BY txn_month;
