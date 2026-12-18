@@ -1,3 +1,4 @@
+-- C. Data Allocation Challenge
 -- Option 1
 WITH monthly_transactions AS (
     SELECT 
