@@ -1,6 +1,6 @@
 # ⚔ Case Study #4 - C. Data Allocation Challenge
 
-**Option 1**
+**Option 1: data is allocated based off the amount of money at the end of the previous month**
 
     WITH monthly_transactions AS (
         SELECT 
@@ -37,9 +37,8 @@
 | Total      | 871185        |
 
 ---
-**Query #2**
+**Option 2: data is allocated on the average amount of money kept in the account in the previous 30 days**
 
-    -- Option 2
     WITH running_balances AS (
         SELECT 
             customer_id,
@@ -76,9 +75,8 @@
 | Total      | 840137.56     |
 
 ---
-**Query #3**
+**Option 3: data is updated real-time**
 
-    -- Option 3
     WITH running_balances AS (
         SELECT 
             customer_id,
