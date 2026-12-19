@@ -16,7 +16,7 @@
 
 
 ---
-👓 **Database Overview**: The schema comprises just one table: weekly sales.
+👓 **Database Overview**: The schema comprises just one table: weekly sales. The Entity Relationship Diagram is shown below:
 
 <img width="438" height="429" alt="image" src="https://github.com/user-attachments/assets/99ce9343-3c04-4ed7-9304-54dbd7b24a9e" />
 
