@@ -15,6 +15,8 @@
 | deposit    | 2671  | 1359168      |
 | withdrawal | 1580  | 793003       |
 
+Deposits represent the most frequent transaction type across the platform.
+
 ---
 
 **2. What is the average total historical deposit counts and amounts for all customers?**
@@ -37,6 +39,8 @@
 | avg_deposit_count | avg_deposit_amount |
 | ----------------- | ------------------ |
 | 5.34              | 508.61             |
+
+Customers averaged five deposits, with a mean amount of $500.
 
 ---
 **3. For each month - how many Data Bank customers make more than 1 deposit and either 1 purchase or 1 withdrawal in a single month?**
@@ -67,6 +71,8 @@
 | 2020-02   | 181            |
 | 2020-03   | 192            |
 | 2020-04   | 70             |
+
+April 2020 recorded a significantly lower count than the previous months. 
 
 ---
 **4. What is the closing balance for each customer at the end of the month?**
