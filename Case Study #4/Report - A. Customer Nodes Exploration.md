@@ -10,6 +10,8 @@
 | ----- |
 | 5     |
 
+There are five unique nodes in the Data Bank system.
+
 ---
 **2. What is the number of nodes per region?**
 
@@ -28,6 +30,8 @@
 | Asia        | 5     |
 | Australia   | 5     |
 | Europe      | 5     |
+
+Each of the five regions contains all five distinct nodes.
 
 ---
 **3. How many customers are allocated to each region?**
@@ -48,6 +52,8 @@
 | Australia   | 770   |
 | Europe      | 616   |
 
+Despite being the smallest region, Australia is the region with the highest number of customers.
+
 ---
 **4. How many days on average are customers reallocated to a different node?**
 
@@ -59,6 +65,8 @@
 | avg_reallocation_days |
 | --------------------- |
 | 14.6                  |
+
+On average, customers are reallocated to a different node every two weeks.
 
 ---
 **5. What is the median, 80th and 95th percentile for this same reallocation days metric for each region?**
@@ -92,3 +100,4 @@
 | Australia   | 15.0   | 23.0            | 28.0            |
 | Europe      | 15.0   | 24.0            | 28.0            |
 
+The median and percentile values are nearly identical across all regions. 
