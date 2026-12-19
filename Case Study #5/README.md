@@ -16,8 +16,9 @@
 
 
 ---
-👓 **Database Overview**: The schema comprises **** tables: . The relationships between these entities are structured as follows:
+👓 **Database Overview**: The schema comprises just one table: weekly sales.
 
+<img width="438" height="429" alt="image" src="https://github.com/user-attachments/assets/99ce9343-3c04-4ed7-9304-54dbd7b24a9e" />
 
 
 
